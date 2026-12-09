@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple student attendance management system.">
+  <title>Student Attendance System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">STUDENT MANAGEMENT</p>
+      <h1>Attendance Dashboard</h1>
+    </div>
+    <div class="today-wrap">
+      <span class="muted">Today's date</span>
+      <strong id="todayLabel"></strong>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" aria-label="Attendance summary">
+      <article class="stat-card"><span>Total students</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>Present today</span><strong id="presentCount">0</strong></article>
+      <article class="stat-card"><span>Absent today</span><strong id="absentCount">0</strong></article>
+      <article class="stat-card"><span>Not marked</span><strong id="unmarkedCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">CLASS ROSTER</p><h2>Students</h2></div>
+        <button class="primary-btn" id="showAddForm">+ Add student</button>
+      </div>
+
+      <form id="studentForm" class="student-form hidden">
+        <label>Student name<input id="studentName" type="text" maxlength="60" placeholder="e.g. Asha Kumar" required></label>
+        <label>Roll number<input id="rollNumber" type="text" maxlength="20" placeholder="e.g. 101" required></label>
+        <label>Class / Section<input id="className" type="text" maxlength="30" placeholder="e.g. BCA - A" required></label>
+        <div class="form-actions">
+          <button class="primary-btn" type="submit">Save student</button>
+          <button class="secondary-btn" type="button" id="cancelAdd">Cancel</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search by name or roll number..." aria-label="Search students">
+        <label class="date-control">Attendance date <input id="attendanceDate" type="date"></label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Roll no.</th><th>Student</th><th>Class</th><th>Attendance</th><th>Action</th></tr></thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+        <p id="emptyMessage" class="empty hidden">No students yet. Add your first student to get started.</p>
+      </div>
+      <p class="hint">Attendance is saved separately for each date in this browser.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">RECORDS</p><h2>Attendance history</h2></div>
+        <button id="exportBtn" class="secondary-btn">Export CSV</button>
+      </div>
+      <div class="toolbar history-toolbar">
+        <label class="date-control">Choose date <input id="historyDate" type="date"></label>
+        <span id="historySummary" class="muted">No attendance marked.</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Roll no.</th><th>Student</th><th>Status</th><th>Attendance %</th></tr></thead>
+          <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Student Attendance System · Data stays in your browser using LocalStorage.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
